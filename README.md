@@ -4,7 +4,24 @@
 
 A tender is an invitation to bid for a contract. TenderIQ helps a team read the tender PDFs, compare them with company records and download a report before deciding whether to bid.
 
-[Try an example](#try-an-example) · [See the screens](#screenshots) · [Run locally](#run-locally-on-windows) · [Explore the code](#how-the-app-works) · [API](#api-reference)
+[Problem](#problem-statement) · [Solution](#proposed-solution) · [Try an example](#try-an-example) · [See the screens](#screenshots) · [Run locally](#run-locally-on-windows) · [Explore the code](#how-the-app-works) · [API](#api-reference)
+
+## Problem statement
+
+Before a company spends time preparing a bid, it needs to know whether it meets the buyer's requirements. Those requirements can be spread across a long PDF and several amendments. A reviewer might find the minimum turnover on one page, an exemption on another and a revised deadline in a separate file.
+
+When a team checks several companies by hand, it repeats the same work for each one. A missed clause can lead to a wasted bid. Missing paperwork can also make a qualified company look ineligible.
+
+## Proposed solution
+
+TenderIQ brings the tender, company records and supporting evidence into one review. The team checks the requirements once and can then compare multiple companies against the same criteria.
+
+| What the reviewer needs to do | How TenderIQ helps |
+| --- | --- |
+| Find a requirement | Search the uploaded PDFs or ask the assistant a question. Open the cited page to check the wording. |
+| Check what changed | Review the original tender and its amendments together, then confirm the latest terms and deadline. |
+| Compare bidders fairly | Apply the same reviewed rules for turnover, experience and other conditions to each selected company. |
+| Decide what to do next | See which checks passed, which failed and which need more evidence. Download a report for the team to review before deciding whether to bid. |
 
 ## How to review a tender
 
