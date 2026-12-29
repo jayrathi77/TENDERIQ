@@ -1,0 +1,76 @@
+services:
+  redis:
+    image: redis:7-alpine
+    profiles: ["queue"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["queue-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: tenderiq
+      POSTGRES_DB: tenderiq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.ps1}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tenderiq", "-d", "tenderiq"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  ai:
+    build: ./ai-service
+    environment:
+      AI_DATABASE_URL: postgresql://tender_reader:${AI_PASSWORD:?Run scripts/setup.ps1}@db:5432/tenderiq
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      CHUNK_TOKENS: ${CHUNK_TOKENS:-220}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-50}
+      TENDER_OCR_MAX_PAGES: ${TENDER_OCR_MAX_PAGES:-10}
+      TENDER_OCR_LANGUAGE: ${TENDER_OCR_LANGUAGE:-eng}
+    volumes: ["models:/root/.cache/huggingface"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://tenderiq:${POSTGRES_PASSWORD}@db:5432/tenderiq?connect_timeout=4
+      AI_URL: http://ai:8000
+      TENDER_FEED_URL: ${TENDER_FEED_URL:-}
+      AI_PASSWORD: ${AI_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Run scripts/setup.ps1}
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    ports: ["127.0.0.1:4000:4000"]
+    volumes: ["files:/app/storage"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 8s
+      retries: 10
+  frontend:
+    build: ./frontend
+    environment:
+      API_TARGET: http://backend:4000
+    depends_on: [backend]
+    ports: ["127.0.0.1:5173:5173"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  queue-data:
+  models:
+  pgdata:
+  files:

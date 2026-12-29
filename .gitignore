@@ -1,0 +1,11 @@
+node_modules/
+storage/
+.models/
+test-results/
+.venv/
+.testdeps/
+.env
+dist/
+__pycache__/
+.pytest_cache/
+*.log

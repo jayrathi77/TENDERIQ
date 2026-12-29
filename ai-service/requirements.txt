@@ -1,0 +1,9 @@
+fastapi>=0.121,<1
+pydantic>=2.12,<3
+uvicorn>=0.38,<1
+httpx>=0.28,<0.29
+pytest>=8.4,<10
+pymupdf>=1.26.6,<3
+psycopg[binary]>=3.3,<4
+sentence-transformers>=5.2,<7
+google-genai>=3.12,<4

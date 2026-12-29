@@ -1,0 +1,344 @@
+.workspace button.iq-launch,
+.iq-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  margin: 0;
+  box-shadow:
+    0 16px 46px #08293938,
+    0 3px 9px #00353726;
+}
+.workspace button.iq-launch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 19px 7px 7px;
+  color: white;
+  background: linear-gradient(115deg, #082639, #075860);
+  border: 1px solid #50ddd6;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+.workspace button.iq-launch:hover {
+  transform: translateY(-3px);
+}
+.iq-launch span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #adfff5, #53d6ff);
+  color: #09354c;
+}
+.iq-launch span:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #90fff5;
+  animation: iq-ripple 3s infinite;
+}
+.iq-launch span:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #082b37;
+  background: #60ffc7;
+  border-radius: 50%;
+}
+.iq-dock {
+  width: min(440px, calc(100vw - 44px));
+  max-height: calc(100dvh - 44px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border-radius: 22px;
+  outline: none;
+  animation: iq-open 0.27s ease-out;
+  transform-origin: bottom right;
+}
+.iq-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background:
+    radial-gradient(circle at 12% 60%, #11878588, transparent 33%),
+    radial-gradient(circle, #96f6ff20 1px, transparent 1.2px) 0 0/14px 14px,
+    linear-gradient(110deg, #082839, #094755 65%, #123152);
+  color: white;
+}
+.iq-bar strong {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.workspace .iq-bar button {
+  margin: 0;
+  padding: 8px;
+  background: #ffffff18;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.iq-picker {
+  padding: 20px;
+  color: #40586a;
+}
+.iq-picker h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  color: #102f42;
+}
+.iq-picker a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  margin-top: 12px;
+  background: #eef9f7;
+  border-radius: 12px;
+  color: #076558;
+}
+.iq-picker a:hover {
+  background: #d9f5ef;
+}
+.iq-picker a span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.iq-dock #section-Assistant {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.iq-dock .iq-banner {
+  display: none;
+}
+.iq-dock .iq-main {
+  padding: 16px;
+  gap: 10px;
+}
+.iq-dock .iq-log {
+  max-height: 32dvh;
+}
+.iq-dock .iq-main:has(.iq-message) .iq-prompts {
+  display: none;
+}
+.iq-dock #section-Assistant .iq-prompts button {
+  padding: 11px 12px;
+}
+.iq-dock .iq-compose {
+  position: sticky;
+  bottom: 0;
+  background: white;
+}
+.iq-dock .iq-history select {
+  flex: 1;
+  min-width: 0;
+  width: 150px;
+}
+@media (max-width: 800px) {
+  .workspace button.iq-launch,
+  .iq-dock {
+    right: 10px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .iq-dock {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+  }
+  .workspace button.iq-launch {
+    font-size: 13px;
+    padding: 5px 13px 5px 5px;
+  }
+  .iq-launch span {
+    width: 36px;
+    height: 36px;
+  }
+}
+@keyframes iq-ripple {
+  0% {
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes iq-open {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-launch span:before,
+  .iq-dock {
+    animation: none;
+  }
+}
+
+.iq-guide {
+  width: 52px;
+  flex: none;
+  animation: iq-hover 4s ease-in-out infinite;
+}
+.iq-launch .iq-guide {
+  width: 100%;
+}
+.iq-eyes {
+  transform-origin: center;
+  animation: iq-blink 5s infinite;
+}
+@keyframes iq-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes iq-hover {
+  50% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+.iq-identity {
+  flex: 1;
+  min-width: 0;
+}
+.iq-identity strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.iq-identity div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #acf1e7;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.iq-welcome,
+.iq-progress {
+  display: none;
+}
+.iq-dock .iq-welcome {
+  display: block;
+  color: #516579;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 3px 0 6px;
+}
+.iq-welcome span {
+  display: block;
+  font-size: 21px;
+  color: #0a3044;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  margin-bottom: 3px;
+}
+.iq-dock .iq-progress {
+  display: flex;
+  align-items: center;
+  color: #076558;
+  font-size: 14px;
+}
+.iq-progress .iq-wave i {
+  background: #068878;
+}
+.iq-next {
+  margin-left: auto;
+}
+#section-Assistant .iq-compose button {
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+}
+#section-Assistant .iq-compose textarea {
+  min-width: 0;
+  font-size: 16px;
+}
+#section-Assistant .iq-settings {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+#section-Assistant .iq-settings summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #40596a;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 4px 0;
+  list-style: none;
+}
+.iq-settings summary span {
+  margin-left: auto;
+  background: #e3f7f2;
+  color: #096855;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.iq-settings[open] .iq-options {
+  padding: 12px;
+  background: #f6fafb;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+.iq-dock #section-Assistant small {
+  font-size: 12px;
+  color: #5b7182;
+  text-align: center;
+}
+.iq-dock .iq-message.user {
+  background: #075962;
+  color: white;
+}
+.iq-dock .iq-message.user b {
+  color: #9cffee;
+}
+.iq-dock .iq-message p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.iq-dock #section-Assistant .iq-message button {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.iq-picker a:last-child {
+  background: white;
+  border: 1px dashed #91bfbb;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-guide,
+  .iq-eyes {
+    animation: none;
+  }
+}

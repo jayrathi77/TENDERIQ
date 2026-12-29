@@ -1,0 +1,4 @@
+.venv
+.testdeps
+.env
+__pycache__

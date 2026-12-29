@@ -1,0 +1,20 @@
+{
+  "name": "tenderiq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "workspace": "node --env-file=.env scripts/demo.mjs --workspace --persist",
+    "lint": "eslint frontend/src backend/src",
+    "format": "prettier --write frontend/src backend/src tests",
+    "test": "node tests/database.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@electric-sql/pglite-socket": "^0.0.20",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^9",
+    "prettier": "^3",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8"
+  }
+}

@@ -1,0 +1,316 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProcessingStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now()) @updatedAt
+  sessions     Session[]
+  companies    Company[]
+  tenders      Tender[]
+  email        String    @unique
+  passwordHash String?
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  ownerId   String   @db.Uuid
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([ownerId])
+}
+
+model Company {
+  experience Int?
+  completed Int?
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  ownerId   String   @db.Uuid
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  evidence CompanyEvidence[]
+  certifications     Certification[]
+  projectHistories   ProjectHistory[]
+  eligibilityResults EligibilityResult[]
+  reports            Report[]
+  name               String
+  industry           String
+  turnover           Decimal?            @db.Decimal(18, 2)
+  financialYear      String?
+  established        Int?
+  location           String?
+  gst                Boolean?
+  pan                Boolean?
+  msme               Boolean?
+
+  @@unique([ownerId, id])
+  @@unique([ownerId, name])
+  @@index([ownerId])
+}
+
+model Certification {
+  id        String    @id @default(uuid()) @db.Uuid
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  ownerId   String    @db.Uuid
+  companyId String    @db.Uuid
+  company   Company   @relation(fields: [ownerId, companyId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  name      String
+  expiresAt DateTime?
+
+  @@unique([companyId, name])
+  @@index([ownerId])
+  @@index([companyId])
+}
+
+model ProjectHistory {
+  id          String   @id @default(uuid()) @db.Uuid
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+  ownerId     String   @db.Uuid
+  companyId   String   @db.Uuid
+  company     Company  @relation(fields: [ownerId, companyId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  title       String
+  completedAt DateTime
+  value       Decimal? @db.Decimal(18, 2)
+
+  @@index([ownerId])
+  @@index([companyId])
+}
+
+model Tender {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  ownerId   String   @db.Uuid
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+
+  documents     Document[]
+  chatSessions  ChatSession[]
+  bookmarks     Bookmark[]
+  notifications Notification[]
+  reports       Report[]
+  title         String
+  reference     String?
+  deadline      DateTime?
+
+  @@unique([ownerId, id])
+  @@index([ownerId])
+  @@index([ownerId, deadline])
+}
+
+model Document {
+  sources Json?
+  pages Json?
+  id                 String              @id @default(uuid()) @db.Uuid
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @default(now()) @updatedAt
+  ownerId            String              @db.Uuid
+  tenderId           String              @db.Uuid
+  tender             Tender              @relation(fields: [ownerId, tenderId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  documentChunks     DocumentChunk[]
+  tenderRequirements TenderRequirement[]
+  storageKey         String              @unique
+  fileHash           String
+  status             ProcessingStatus    @default(UPLOADED)
+  error              String?
+
+  @@unique([ownerId, tenderId, id])
+  @@unique([ownerId, fileHash])
+  @@index([ownerId])
+  @@index([tenderId])
+}
+
+model DocumentChunk {
+  tokenCount Int?
+  clause String?
+  modelVersion String?
+  id         String                      @id @default(uuid()) @db.Uuid
+  createdAt  DateTime                    @default(now())
+  updatedAt  DateTime                    @default(now()) @updatedAt
+  ownerId    String                      @db.Uuid
+  tenderId   String                      @db.Uuid
+  documentId String                      @db.Uuid
+  document   Document                    @relation(fields: [ownerId, tenderId, documentId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+  citations  Citation[]
+  page       Int
+  position   Int
+  content    String
+  embedding  Unsupported("vector(384)")?
+
+  @@unique([ownerId, tenderId, id])
+  @@unique([documentId, position])
+  @@index([ownerId])
+  @@index([documentId])
+}
+
+model TenderRequirement {
+  conditional Boolean @default(true)
+  id                 String              @id @default(uuid()) @db.Uuid
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @default(now()) @updatedAt
+  ownerId            String              @db.Uuid
+  tenderId           String              @db.Uuid
+  documentId         String              @db.Uuid
+  document           Document            @relation(fields: [ownerId, tenderId, documentId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+  eligibilityResults EligibilityResult[]
+  kind               String
+  source             String
+  page               Int
+  value              Json?
+  unit               String?
+  mandatory          Boolean?
+  reviewed           Boolean             @default(false)
+
+  @@unique([ownerId, tenderId, id])
+  @@index([ownerId])
+  @@index([documentId])
+}
+
+model EligibilityResult {
+  tenderId      String            @db.Uuid
+  id            String            @id @default(uuid()) @db.Uuid
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @default(now()) @updatedAt
+  ownerId       String            @db.Uuid
+  requirementId String            @db.Uuid
+  requirement   TenderRequirement @relation(fields: [ownerId, tenderId, requirementId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+  companyId     String            @db.Uuid
+  company       Company           @relation(fields: [ownerId, companyId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  status        String
+  reason        String
+
+  @@index([ownerId])
+  @@index([requirementId])
+  @@index([companyId])
+  @@index([companyId, requirementId])
+}
+
+model ChatSession {
+  id           String        @id @default(uuid()) @db.Uuid
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+  ownerId      String        @db.Uuid
+  tenderId     String        @db.Uuid
+  tender       Tender        @relation(fields: [ownerId, tenderId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  chatMessages ChatMessage[]
+  title        String
+
+  @@unique([ownerId, tenderId, id])
+  @@index([ownerId])
+  @@index([tenderId])
+}
+
+model ChatMessage {
+  id            String      @id @default(uuid()) @db.Uuid
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @default(now()) @updatedAt
+  ownerId       String      @db.Uuid
+  tenderId      String      @db.Uuid
+  chatSessionId String      @db.Uuid
+  chatSession   ChatSession @relation(fields: [ownerId, tenderId, chatSessionId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+  citations     Citation[]
+  role          String
+  content       String
+
+  @@unique([ownerId, tenderId, id])
+  @@index([ownerId])
+  @@index([chatSessionId])
+}
+
+model Citation {
+  id        String        @id @default(uuid()) @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @default(now()) @updatedAt
+  ownerId   String        @db.Uuid
+  tenderId  String        @db.Uuid
+  messageId String        @db.Uuid
+  message   ChatMessage   @relation(fields: [ownerId, tenderId, messageId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+  chunkId   String        @db.Uuid
+  chunk     DocumentChunk @relation(fields: [ownerId, tenderId, chunkId], references: [ownerId, tenderId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([messageId, chunkId])
+  @@index([ownerId])
+  @@index([messageId])
+  @@index([chunkId])
+}
+
+model Bookmark {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  ownerId   String   @db.Uuid
+  tenderId  String   @db.Uuid
+  tender    Tender   @relation(fields: [ownerId, tenderId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([ownerId, tenderId])
+  @@index([ownerId])
+  @@index([tenderId])
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  ownerId   String    @db.Uuid
+  tenderId  String    @db.Uuid
+  tender    Tender    @relation(fields: [ownerId, tenderId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  text      String
+  readAt    DateTime?
+
+  @@index([ownerId])
+  @@index([tenderId])
+}
+
+model Report {
+  id         String   @id @default(uuid()) @db.Uuid
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+  ownerId    String   @db.Uuid
+  tenderId   String   @db.Uuid
+  tender     Tender   @relation(fields: [ownerId, tenderId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  companyId  String   @db.Uuid
+  company    Company  @relation(fields: [ownerId, companyId], references: [ownerId, id], onDelete: Cascade, onUpdate: Restrict)
+  storageKey String   @unique
+
+  @@index([ownerId])
+  @@index([tenderId])
+  @@index([companyId])
+}
+
+model FileCleanup {
+  storageKey String @id
+  nextAttempt DateTime @default(now()) @db.Timestamptz(6)
+  @@index([nextAttempt])
+}
+
+model CompanyEvidence {
+  id String @id @db.Uuid
+  ownerId String @db.Uuid
+  companyId String @db.Uuid
+  company Company @relation(fields:[ownerId, companyId], references:[ownerId,id],onDelete:Cascade,onUpdate:Restrict)
+  name String
+  content Bytes
+  matchedPage Int?
+  @@unique([ownerId,companyId,name])
+}

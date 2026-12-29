@@ -1,0 +1,122 @@
+[
+  {
+    "tender": "Orchid",
+    "question": "What minimum revenue must the firm have?",
+    "page": 1,
+    "quote": "Minimum annual turnover is INR 2 crore."
+  },
+  {
+    "tender": "Orchid",
+    "question": "When must bids reach the buyer?",
+    "page": 2,
+    "quote": "Submission deadline is 31 March 2028 at 16:00 IST."
+  },
+  {
+    "tender": "Orchid",
+    "question": "How much bid security is needed?",
+    "page": 3,
+    "quote": "The earnest money deposit (EMD) is INR 50,000."
+  },
+  {
+    "tender": "Orchid",
+    "question": "Is a quality certificate required?",
+    "page": 4,
+    "quote": "ISO 9001 certification is mandatory."
+  },
+  {
+    "tender": "Orchid",
+    "question": "What are the payment terms?",
+    "page": 5,
+    "quote": "Payment is due within 30 days after acceptance."
+  },
+  {
+    "tender": "Orchid",
+    "question": "How long must the supplier have worked?",
+    "page": 6,
+    "quote": "At least 4 years of industry experience are required."
+  },
+  {
+    "tender": "Orchid",
+    "question": "How many prior contracts must be completed?",
+    "page": 7,
+    "quote": "Complete at least 3 similar projects before bidding."
+  },
+  {
+    "tender": "Orchid",
+    "question": "What paperwork must be uploaded?",
+    "page": 8,
+    "quote": "Mandatory documents include a signed declaration."
+  },
+  {
+    "tender": "Orchid",
+    "question": "Is GST registration required?",
+    "page": 9,
+    "quote": "GST registration is compulsory."
+  },
+  {
+    "tender": "Orchid",
+    "question": "What fee is charged to apply?",
+    "page": 10,
+    "quote": "The tender fee is INR 1,000."
+  },
+  {
+    "tender": "Cedar",
+    "question": "What minimum revenue must the firm have?",
+    "page": 1,
+    "quote": "Minimum annual turnover is INR 3 crore."
+  },
+  {
+    "tender": "Cedar",
+    "question": "When must bids reach the buyer?",
+    "page": 2,
+    "quote": "Submission deadline is 31 March 2028 at 16:00 IST."
+  },
+  {
+    "tender": "Cedar",
+    "question": "How much bid security is needed?",
+    "page": 3,
+    "quote": "The earnest money deposit (EMD) is INR 50,000."
+  },
+  {
+    "tender": "Cedar",
+    "question": "Is a quality certificate required?",
+    "page": 4,
+    "quote": "ISO 9001 certification is mandatory."
+  },
+  {
+    "tender": "Cedar",
+    "question": "What are the payment terms?",
+    "page": 5,
+    "quote": "Payment is due within 30 days after acceptance."
+  },
+  {
+    "tender": "Cedar",
+    "question": "How long must the supplier have worked?",
+    "page": 6,
+    "quote": "At least 4 years of industry experience are required."
+  },
+  {
+    "tender": "Cedar",
+    "question": "How many prior contracts must be completed?",
+    "page": 7,
+    "quote": "Complete at least 3 similar projects before bidding."
+  },
+  {
+    "tender": "Cedar",
+    "question": "What paperwork must be uploaded?",
+    "page": 8,
+    "quote": "Mandatory documents include a signed declaration."
+  },
+  {
+    "tender": "Cedar",
+    "question": "Is GST registration required?",
+    "page": 9,
+    "quote": "GST registration is compulsory."
+  },
+  {
+    "tender": "Cedar",
+    "question": "What fee is charged to apply?",
+    "page": 10,
+    "quote": "The tender fee is INR 1,000."
+  }
+]
